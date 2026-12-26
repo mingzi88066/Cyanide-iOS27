@@ -1,0 +1,36 @@
+workflows:
+  cyanide-ios27-ipa:
+    name: Build Cyanide-iOS27 IPA
+    instance_type: mac_mini_m2
+    max_build_duration: 60
+    environment:
+      xcode: 27.2
+      vars:
+        SDK: iphoneos
+        ARCHS: arm64e
+        IPHONEOS_DEPLOYMENT_TARGET: "16.0"
+    triggering:
+      events:
+        - push
+      branch_patterns:
+        - pattern: main
+          include: true
+          source: true
+    scripts:
+      - name: Show Xcode and SDK
+        script: |
+          xcode-select -p
+          xcodebuild -version
+          xcrun --sdk iphoneos --show-sdk-version
+      - name: Build unsigned IPA
+        script: |
+          chmod +x build.sh scripts/*.sh
+          ./build.sh
+      - name: Zip the IPA
+        script: |
+          cd build
+          for ipa in Cyanide-*.ipa; do
+            zip -qj "${ipa%.ipa}.zip" "$ipa"
+          done
+    artifacts:
+      - build/Cyanide-*.zip
