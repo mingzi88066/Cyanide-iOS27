@@ -22,7 +22,7 @@ Terminus 的支持绑定「精确机型 + 系统 build」，不是按 iOS 大版
 | `iPhone12,1`（iPhone 11） | `24B156` / `24C65` | iOS 27.2.1 / 27.3 beta* |
 | `iPhone12,3`（iPhone 11 Pro） | `24B156` | iOS 27.2.1 |
 | `iPhone12,8`（iPhone SE 2） | `24B156` | iOS 27.2.1 |
-| `iPhone19,2`（iPhone 18 Pro） | `24A446` | iOS 27.1 |
+| `iPhone19,2`（iPhone 18 Pro） | `24A446` | iOS 27.0.1 |
 | `iPhone19,4`（iPhone Duo） | `24A94425` / `24C65` | iOS 27.1 / 27.3 beta* |
 
 \* `24C65` 为 27.3 beta build；上游 Terminus 说明漏洞已在 iOS 27.3 beta 1（`24C5037i`）修复，使用前请确认该 profile 是否仍可用。**其余未知机型/build 组合会在 ANE 初始化前直接失败**，不会自动适配。
